@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Донаты Ванечки | Админ-панель</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #7E57C2;
+            --secondary-color: #5E35B1;
+            --accent-color: #B388FF;
+            --dark-color: #4527A0;
+            --light-color: #EDE7F6;
+            --success-color: #9575CD;
+            --text-color: #333;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 20px rgba(126, 87, 194, 0.15);
+            --gradient: linear-gradient(135deg, #7E57C2, #5E35B1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #EDE7F6 0%, #D1C4E9 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1.2rem 0;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(179, 136, 255, 0.4);
+        }
+
+        .btn:hover {
+            background-color: #A388FF;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(179, 136, 255, 0.6);
+        }
+
+        .admin-btn {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+        }
+
+        .admin-btn:hover {
+            background: linear-gradient(135deg, #FF5252, #FF7B7B);
+        }
+
+        .hero {
+            background: var(--gradient);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,50 Q250,30 500,50 T1000,50 L1000,100 L0,100 Z" fill="rgba(255,255,255,0.1)"></path></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.9;
+        }
+
+        .streamer-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 2rem;
+        }
+
+        .streamer-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 2.5rem;
+            border: 4px solid white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .streamer-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .cloudtips-btn {
+            background: linear-gradient(135deg, #00B4FF, #0088CC);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 180, 255, 0.4);
+        }
+
+        .cloudtips-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 180, 255, 0.6);
+            background: linear-gradient(135deg, #0088CC, #006699);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem 2rem;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(126, 87, 194, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            font-size: 1.5rem;
+        }
+
+        .donation-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            box-shadow: var(--box-shadow);
+            margin: 4rem 0;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .donation-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: var(--dark-color);
+            font-size: 2.2rem;
+        }
+
+        .donation-info {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .payment-features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .feature-item i {
+            color: var(--success-color);
+        }
+
+        .alerts-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            box-shadow: var(--box-shadow);
+            margin: 4rem 0;
+        }
+
+        .alert {
+            padding: 1.5rem;
+            border-left: 5px solid var(--success-color);
+            background: linear-gradient(to right, #EDE7F6, white);
+            margin-bottom: 1.2rem;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            animation: fadeIn 0.5s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .alert-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            align-items: center;
+        }
+
+        .alert-username {
+            font-weight: bold;
+            color: var(--dark-color);
+            font-size: 1.1rem;
+        }
+
+        .alert-amount {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .alert-message {
+            color: #666;
+        }
+
+        .alert-time {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            min-width: 200px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+
+        .bio-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .bio-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        footer {
+            background: var(--gradient);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Модальное окно для пароля */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .modal h2 {
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #D1C4E9;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        .btn-block {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Админ панель */
+        .admin-panel {
+            display: none;
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin: 2rem auto;
+            max-width: 1200px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-color);
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .admin-tab {
+            padding: 1rem 2rem;
+            background: var(--light-color);
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .admin-tab.active {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .admin-content {
+            display: none;
+        }
+
+        .admin-content.active {
+            display: block;
+        }
+
+        .stats-editor, .alerts-editor, .settings-editor {
+            background: var(--light-color);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-item {
+            background: white;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .alert-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-edit {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-delete {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-add {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-save {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .streamer-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .stats {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+            
+            .stat-card {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .payment-features {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .admin-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Модальное окно для ввода пароля -->
+    <div id="password-modal" class="modal">
+        <div class="modal-content">
+            <h2>Введите пароль для доступа к админке</h2>
+            <form id="password-form">
+                <div class="form-group">
+                    <label for="admin-password">Пароль:</label>
+                    <input type="password" id="admin-password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-block">Войти в админку</button>
+            </form>
+            <p style="margin-top: 1rem; color: #666; font-size: 0.9rem;">
+                Пароль: 6666kingGhz
+            </p>
+        </div>
+    </div>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heart"></i>
+                    <span>Донаты Ванечки</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Главная</a></li>
+                        <li><a href="https://guns.lol/v_krovi" target="_blank">О Ванечке</a></li>
+                        <li><a href="https://www.youtube.com/@KilyaZoldick" target="_blank">Трансляции</a></li>
+                        <li><a href="#" id="admin-access-btn" class="btn admin-btn">Админка</a></li>
+                        <li><a href="#donate" class="btn">Поддержать</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Админ панель -->
+    <div class="container">
+        <div id="admin-panel" class="admin-panel">
+            <div class="admin-header">
+                <h2>Панель администратора</h2>
+                <button class="btn" id="close-admin">Закрыть админку</button>
+            </div>
+            
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="stats">Статистика</button>
+                <button class="admin-tab" data-tab="alerts">Донаты</button>
+                <button class="admin-tab" data-tab="settings">Настройки</button>
+            </div>
+
+            <div id="stats-tab" class="admin-content active">
+                <div class="stats-editor">
+                    <h3>Редактирование статистики</h3>
+                    <div class="form-group">
+                        <label>Всего донатов:</label>
+                        <input type="number" id="edit-total-donations" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Общая сумма (руб):</label>
+                        <input type="number" id="edit-total-amount" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Постоянные донатеры:</label>
+                        <input type="number" id="edit-regular-donors" class="form-control">
+                    </div>
+                    <button class="btn btn-save" onclick="saveStats()">Сохранить статистику</button>
+                </div>
+            </div>
+
+            <div id="alerts-tab" class="admin-content">
+                <div class="alerts-editor">
+                    <h3>Управление донатами</h3>
+                    <button class="btn btn-add" onclick="addNewAlert()">Добавить донат</button>
+                    <div id="alerts-list-admin">
+                        <!-- Список донатов будет здесь -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="settings-tab" class="admin-content">
+                <div class="settings-editor">
+                    <h3>Настройки сайта</h3>
+                    <div class="form-group">
+                        <label>Имя стримера:</label>
+                        <input type="text" id="edit-streamer-name" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Ссылка на CloudTips:</label>
+                        <input type="url" id="edit-cloudtips-link" class="form-control">
+                    </div>
+                    <button class="btn btn-save" onclick="saveSettings()">Сохранить настройки</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основной контент -->
+    <div id="main-content">
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>Поддержите <span id="streamer-name-display">Ванечку</span></h1>
+                <p>Ваша поддержка помогает создавать качественный контент и развивать канал. Каждый донат очень важен!</p>
+                
+                <div class="streamer-info">
+                    <div class="streamer-avatar">В</div>
+                    <div class="streamer-name" id="streamer-name">Ванечка</div>
+                </div>
+                
+                <a href="#donate" class="btn pulse">Поддержать сейчас</a>
+                <div style="margin-top: 2rem;">
+                    <a href="https://www.youtube.com/@KilyaZoldick" target="_blank" class="btn" style="background: #FF0000;">
+                        <i class="fab fa-youtube"></i> Смотреть на YouTube
+                    </a>
+                    <a href="https://guns.lol/v_krovi" target="_blank" class="bio-btn">
+                        <i class="fas fa-user"></i> Мое био
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-donations">1,247</div>
+                    <div class="stat-label">Донатов получено</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="total-amount">84,520 ₽</div>
+                    <div class="stat-label">Всего собрано</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="regular-donors">328</div>
+                    <div class="stat-label">Постоянных донатеров</div>
+                </div>
+            </div>
+
+            <section class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Игровые стримы</h3>
+                    <p><span id="streamer-name-feature">Ванечка</span> регулярно стримит интересные игры с комментариями и взаимодействием с аудиторией</p>
+                    <a href="https://www.youtube.com/@KilyaZoldick" target="_blank" style="color: var(--primary-color); text-decoration: none; font-weight: 600; margin-top: 1rem; display: inline-block;">
+                        Смотреть на YouTube →
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Развлекательный контент</h3>
+                    <p>Помимо игр, на канале есть обзоры, челленджи и влоги с участием зрителей</p>
+                    <a href="https://www.youtube.com/@KilyaZoldick" target="_blank" style="color: var(--primary-color); text-decoration: none; font-weight: 600; margin-top: 1rem; display: inline-block;">
+                        Смотреть на YouTube →
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Активное комьюнити</h3>
+                    <p>Присоединяйтесь к нашему дружному сообществу в Discord и Telegram</p>
+                    <a href="https://guns.lol/v_krovi" target="_blank" style="color: var(--primary-color); text-decoration: none; font-weight: 600; margin-top: 1rem; display: inline-block;">
+                        Узнать больше в моем био →
+                    </a>
+                </div>
+            </section>
+
+            <section id="donate" class="donation-section">
+                <h2 class="section-title">Поддержать <span id="streamer-name-donate">Ванечку</span></h2>
+                
+                <div class="donation-info">
+                    <p>Для поддержки используйте безопасную платежную систему CloudTips от Тинькофф. Все платежи защищены и проходят мгновенно!</p>
+                </div>
+
+                <div style="margin: 2rem 0;">
+                    <a href="https://pay.cloudtips.ru/p/7d3a1049" target="_blank" class="cloudtips-btn pulse">
+                        <i class="fas fa-donate"></i> Поддержать через CloudTips
+                    </a>
+                </div>
+
+                <div class="payment-features">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Безопасные платежи</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-bolt"></i>
+                        <span>Мгновенное зачисление</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Любые карты РФ</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Удобно с телефона</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="alerts-container">
+                <h2 class="section-title">Последние донаты</h2>
+                <div id="alerts-list-public">
+                    <!-- Донаты будут здесь -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <i class="fas fa-heart"></i>
+                    <span>Донаты <span id="streamer-name-footer">Ванечки</span></span>
+                </div>
+                <p>Поддержите <span id="streamer-name-footer-text">Ванечку</span> в создании качественного контента</p>
+                <div class="social-links">
+                    <a href="https://www.youtube.com/@KilyaZoldick" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="https://guns.lol/v_krovi" target="_blank"><i class="fas fa-user"></i></a>
+                    <a href="#" id="footer-discord"><i class="fab fa-discord"></i></a>
+                    <a href="https://t.me/+2n09DDk-OPswYjFi" target="_blank"><i class="fab fa-telegram"></i></a>
+                </div>
+                <p>&copy; 2023 Донаты <span id="streamer-name-copyright">Ванечки</span>. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Данные сайта
+        let siteData = JSON.parse(localStorage.getItem('siteData')) || {
+            streamerName: 'Ванечка',
+            cloudtipsLink: 'https://pay.cloudtips.ru/p/7d3a1049',
+            stats: {
+                totalDonations: 1247,
+                totalAmount: 84520,
+                regularDonors: 328
+            },
+            alerts: [
+                { id: 1, username: 'Алексей', amount: 500, message: 'Ванечка, спасибо за отличные стримы по вечерам! С тобой всегда весело!', time: '2 минуты назад' },
+                { id: 2, username: 'Мария', amount: 200, message: 'Продолжайте в том же духе! Обожаю твои реакции на хоррор-игры!', time: '15 минут назад' },
+                { id: 3, username: 'Дмитрий', amount: 1000, message: 'На новую мышку! Ты лучший стример, продолжай радовать нас контентом!', time: '1 час назад' }
+            ]
+        };
+
+        // Пароль для админки
+        const ADMIN_PASSWORD = '6666kingGhz';
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSiteData();
+            setupEventListeners();
+            renderAlerts();
+        });
+
+        // Загрузка данных сайта
+        function loadSiteData() {
+            // Обновляем статистику
+            document.getElementById('total-donations').textContent = siteData.stats.totalDonations.toLocaleString();
+            document.getElementById('total-amount').textContent = siteData.stats.totalAmount.toLocaleString() + ' ₽';
+            document.getElementById('regular-donors').textContent = siteData.stats.regularDonors.toLocaleString();
+
+            // Обновляем имя стримера везде
+            updateStreamerName(siteData.streamerName);
+
+            // Заполняем поля админки
+            document.getElementById('edit-total-donations').value = siteData.stats.totalDonations;
+            document.getElementById('edit-total-amount').value = siteData.stats.totalAmount;
+            document.getElementById('edit-regular-donors').value = siteData.stats.regularDonors;
+            document.getElementById('edit-streamer-name').value = siteData.streamerName;
+            document.getElementById('edit-cloudtips-link').value = siteData.cloudtipsLink;
+        }
+
+        // Обновление имени стримера на всех элементах
+        function updateStreamerName(name) {
+            const elements = [
+                'streamer-name-display',
+                'streamer-name',
+                'streamer-name-feature',
+                'streamer-name-donate',
+                'streamer-name-footer',
+                'streamer-name-footer-text',
+                'streamer-name-copyright'
+            ];
+
+            elements.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.textContent = name;
+                }
+            });
+        }
+
+        // Настройка обработчиков событий
+        function setupEventListeners() {
+            // Кнопка доступа к админке
+            document.getElementById('admin-access-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('password-modal').style.display = 'flex';
+            });
+
+            // Форма пароля
+            document.getElementById('password-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const password = document.getElementById('admin-password').value;
+                
+                if (password === ADMIN_PASSWORD) {
+                    document.getElementById('password-modal').style.display = 'none';
+                    document.getElementById('admin-panel').style.display = 'block';
+                    document.getElementById('admin-password').value = '';
+                    loadAdminData();
+                } else {
+                    alert('Неверный пароль!');
+                    document.getElementById('admin-password').value = '';
+                }
+            });
+
+            // Закрытие админки
+            document.getElementById('close-admin').addEventListener('click', function() {
+                document.getElementById('admin-panel').style.display = 'none';
+            });
+
+            // Переключение вкладок админки
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Убираем активный класс у всех вкладок
+                    document.querySelectorAll('.admin-tab').forEach(t => {
+                        t.classList.remove('active');
+                    });
+                    
+                    // Скрываем все контенты
+                    document.querySelectorAll('.admin-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    // Активируем текущую вкладку
+                    this.classList.add('active');
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId + '-tab').classList.add('active');
+                });
+            });
+
+            // Discord в футере
+            document.getElementById('footer-discord').addEventListener('click', function(e) {
+                e.preventDefault();
+                copyDiscordNick();
+            });
+        }
+
+        // Загрузка данных в админку
+        function loadAdminData() {
+            renderAdminAlerts();
+        }
+
+        // Сохранение статистики
+        function saveStats() {
+            siteData.stats.totalDonations = parseInt(document.getElementById('edit-total-donations').value) || 0;
+            siteData.stats.totalAmount = parseInt(document.getElementById('edit-total-amount').value) || 0;
+            siteData.stats.regularDonors = parseInt(document.getElementById('edit-regular-donors').value) || 0;
+            
+            localStorage.setItem('siteData', JSON.stringify(siteData));
+            loadSiteData();
+            alert('Статистика сохранена!');
+        }
+
+        // Сохранение настроек
+        function saveSettings() {
+            const newName = document.getElementById('edit-streamer-name').value.trim();
+            const newLink = document.getElementById('edit-cloudtips-link').value.trim();
+            
+            if (newName) {
+                siteData.streamerName = newName;
+            }
+            
+            if (newLink) {
+                siteData.cloudtipsLink = newLink;
+            }
+            
+            localStorage.setItem('siteData', JSON.stringify(siteData));
+            loadSiteData();
+            alert('Настройки сохранены!');
+        }
+
+        // Рендер донатов на главной
+        function renderAlerts() {
+            const container = document.getElementById('
